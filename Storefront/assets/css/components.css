@@ -244,6 +244,10 @@ a.btn:focus-visible {
   gap: var(--form-gap);
 }
 
+.form-grid.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -836,6 +840,7 @@ label.btn {
   .grid-2,
   .grid-3,
   .form-grid,
+  .form-grid.grid-3,
   .toolbar {
     grid-template-columns: 1fr;
   }
