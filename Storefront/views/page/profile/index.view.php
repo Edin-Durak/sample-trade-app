@@ -29,11 +29,6 @@
 
                     <section class="card card-menu">
                         <form id="users-filter" method="get" action="">
-                            <!--
-                              Jedan izvor za status: hidden polje.
-                              Tabovi ga samo mijenjaju pa submitaju (bez name="is_active" na dugmadima,
-                              da se ne sudaraju dva is_active u istom requestu).
-                            -->
                             <input type="hidden" name="search" value="true">
                             <input type="hidden" name="is_active" id="filter-is-active" value="<?= htmlspecialchars((string) $activeFilter) ?>">
 

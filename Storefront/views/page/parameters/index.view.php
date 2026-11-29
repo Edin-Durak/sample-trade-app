@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<?php require __DIR__ . '/../meta/head.view.php'; ?>
+<?php require __DIR__ . '/../meta/head.view.php';
+#dd($statusFilter);
+?>
 
 <body>
     <div class="app">
@@ -24,28 +26,31 @@
                     </div>
 
                     <section class="card card-flush">
-                        <form class="card-body form-grid" method="get" action="" role="search">
+                        <form id="parameters-filter" class="card-body form-grid grid-3" method="get" action="" role="search">
                             <div class="field">
-                                <label class="label" for="pr-q">Search</label>
-                                <input class="input" id="pr-q" name="q" type="search" placeholder="Name or code">
+                                <label class="label" for="q">Search</label>
+                                <input class="input" id="q" name="q" type="search" placeholder="Name or code"
+                                    value="<?= htmlspecialchars($searchFilter) ?>">
                             </div>
                             <div class="field">
-                                <label class="label" for="pr-unit">Unit</label>
-                                <select class="select" id="pr-unit" name="unit">
+                                <label class="label" for="measurement_unit">Unit</label>
+                                <select class="select" id="measurement_unit" name="measurement_unit" onchange="this.form.submit()">
                                     <option value="all">All</option>
                                     <?php foreach ($parameters as $parameter) : ?>
-                                        <option value="<?= htmlspecialchars($parameter['measurement_unit']) ?>"><?= htmlspecialchars($parameter['measurement_unit']) ?></option>
+                                        <option value="<?= htmlspecialchars($parameter['measurement_unit']) ?>"
+                                            <?= $measurementUnitFilter == $parameter['measurement_unit'] ? 'selected' : '' ?>><?= htmlspecialchars($parameter['measurement_unit']) ?></option>
                                     <?php endforeach ?>
                                 </select>
                             </div>
                             <div class="field">
-                                <label class="label" for="pr-status">Status</label>
-                                <select class="select" id="pr-status" name="status">
-                                    <option value="all">All</option>
-                                    <option value="active">Active</option>
-                                    <option value="inactive">Inactive</option>
+                                <label class="label" for="active">Status</label>
+                                <select class="select" id="active" name="active" onchange="this.form.submit()">
+                                    <option value="all" <?= $statusFilter === 'all' ? 'selected' : '' ?>>All</option>
+                                    <option value="1" <?= $statusFilter === 1 ? 'selected' : '' ?>>Active</option>
+                                    <option value="0" <?= $statusFilter === 0 ? 'selected' : '' ?>>Inactive</option>
                                 </select>
                             </div>
+                            <input type="hidden" name="search" value="true">
                         </form>
 
                         <div class="table-wrap">
@@ -84,7 +89,13 @@
                                             <td>
                                                 <div class="row row-end">
                                                     <a class="btn btn-ghost btn-sm" href=<?= "/parameters/edit?{$parameter['id']}" ?>>Edit</a>
-                                                    <button class="btn btn-ghost btn-sm" type="button">Deactivate</button>
+                                                    <form action="" method="post">
+                                                        <button class="btn btn-ghost btn-sm" type="submit" name="active"
+                                                            value=<?= $parameter['active'] ? 1 : 0 ?>><?= $parameter['active'] ? 'Deactivate' : 'Activate' ?></button>
+                                                        <input type="hidden" name="id" value=<?= "{$parameter['id']}" ?>>
+                                                        <input type="hidden" name="bulk_edit" value="true">
+
+                                                    </form>
                                                 </div>
                                             </td>
                                         </tr>
@@ -106,6 +117,21 @@
             </main>
         </div>
     </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('parameters-filter');
+            const searchInput = document.getElementById('q');
+
+
+            // type="search" fires "search" on Enter and on the clear (X) button
+            if (searchInput) {
+                searchInput.addEventListener('search', () => {
+                    form.submit();
+                });
+            }
+        })();
+    </script>
 </body>
 
 </html>

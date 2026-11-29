@@ -28,10 +28,6 @@ $parameter = new Parameter();
 
 $parameters = $parameter->getAllarameters($db);
 
-foreach ($parameters as $parameter) {
-    $isActive =  $parameter['active'];
-}
-
 $parametersCount = count($parameters);
 
 $filter = [
@@ -40,6 +36,70 @@ $filter = [
 ];
 
 $string = http_build_query($filter, '', '?');
+
+### Default filter variables before GET request
+
+$searchFilter = '';
+$measurementUnitFilter = 'all';
+$statusFilter = 'all';
+
+### Check GET request
+
+if (isset($_GET['search']) && $_GET['search'] == 'true') {
+
+    if (!($user->isActive) || ($user->roleId !== 1)) {
+        abort(401);
+    }
+
+    $params = $_GET;
+    unset($params['search']);
+
+    $searchFilter = $params['q'] ?? '';
+    $measurementUnitFilter = $params['measurement_unit'] ?? 'all';
+    $statusFilter =  $params['active'] ?? 'all';
+
+    ### If statusFilter is not 'all' transform to int
+    if (!($statusFilter == 'all')) {
+
+        $statusFilter = (int) $statusFilter;
+    }
+
+
+    $parameters = $parameter::filterParameters($db, $params)->get();
+
+
+    $parametersCount = count($parameters);
+}
+
+
+# Current page URI to keep filters active on Bulk Edit
+$currentPageUri = $_SERVER['REQUEST_URI'];
+
+### Check POST request / Bulk Edit
+
+if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] == 'true') {
+
+    if (!($user->isActive) || ($user->roleId !== 1)) {
+        abort(401);
+    }
+
+    $params = $_POST;
+    unset($params['bulk_edit']);
+
+    $params['id'] = (int)$params['id'];
+    $params['active'] = (int)$params['active'];
+
+    #dd($params);
+
+    ### If statusFilter is not 'all' transform to int
+
+
+
+    Parameter::bulkParameterEdit($db, $params);
+
+    header("Location: $currentPageUri");
+    exit();
+}
 
 
 

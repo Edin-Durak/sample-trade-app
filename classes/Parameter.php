@@ -3,7 +3,7 @@
 class Parameter
 {
 
-    ### Parametar variables
+    ### Parameter variables
 
     public $id;
     public $name;
@@ -74,5 +74,76 @@ class Parameter
         $this->maximum = $parameter['maximum'];
         $this->createdAt = $parameter['created_at'];
         $this->updatedAt = $parameter['updated_at'];
+    }
+
+
+    ### Filter parameters
+
+    public static function filterParameters($db, $params)
+    {
+
+        $sql = "SELECT * from parameters WHERE 1=1";
+
+        if (!empty($params['q'])) {
+
+            $sql = $sql . " AND (name LIKE :q OR short_code LIKE :q)";
+            $q = trim($params['q']);
+            $params['q'] = "%{$q}%";
+        } else {
+            unset($params['q']);
+        }
+
+        if (!empty($params['measurement_unit']) && !($params['measurement_unit'] == 'all')) {
+
+            $sql = $sql . ' AND measurement_unit = :measurement_unit';
+
+            $measurementUnit = $params['measurement_unit'];
+            $params['measurement_unit'] = $measurementUnit;
+        } else {
+            unset($params['measurement_unit']);
+        }
+
+        if (isset($params['active']) && !($params['active'] == 'all')) {
+
+            $sql = $sql . ' AND active = :active';
+            $params['active'] = (int) $params['active'];
+        } else {
+
+            unset($params['active']);
+        }
+
+        $parameters = $db->query($sql, $params);
+
+        return $parameters;
+    }
+
+    ### Bulk Edit Activity
+
+    public static function bulkParameterEdit($db, $params)
+    {
+
+        if ($params['active'] === 1) {
+
+            $isActive = 0;
+
+            return $db->query(
+                'UPDATE parameters SET active = :active WHERE id = :id',
+                [
+                    'active' => $isActive,
+                    'id' => $params['id']
+                ]
+            );
+        } elseif ($params['active'] === 0) {
+
+            $isActive = 1;
+
+            return $db->query(
+                'UPDATE parameters SET active = :active WHERE id = :id',
+                [
+                    'active' => $isActive,
+                    'id' => $params['id']
+                ]
+            );
+        }
     }
 }
