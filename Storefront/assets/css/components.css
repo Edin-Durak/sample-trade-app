@@ -728,6 +728,17 @@ label.btn {
   font-weight: var(--font-weight-medium);
 }
 
+.table-error-div {
+  font-size: 1rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.table-error-div .error-text {
+  font-size: inherit;
+  margin: 0;
+}
+
 .cell-sub {
   display: block;
   margin-top: 2px;

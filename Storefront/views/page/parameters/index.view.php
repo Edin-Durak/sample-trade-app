@@ -67,39 +67,45 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach ($parameters as $parameter) : ?>
-                                        <tr>
-                                            <td>
-                                                <a href=<?= "/parameters/edit?{$parameter['id']}" ?>><?= htmlspecialchars($parameter['name']) ?></a>
-                                                <div class="t-caption"><?= htmlspecialchars($parameter['description']) ?></div>
-                                            </td>
-                                            <td><span class="mono"><?= htmlspecialchars($parameter['short_code']) ?></span></td>
-                                            <td><?= htmlspecialchars($parameter['measurement_unit']) ?></td>
-                                            <td>
-                                                <div class="row">
-                                                    <a class="tag" href="#">RAW · 6.5–8.5</a>
-                                                    <a class="tag" href="#">FILT · 6.8–7.8</a>
-                                                    <a class="tag" href="#">COND · no limits</a>
-                                                </div>
-                                            </td>
-                                            <td><span class="badge badge-<?= ($parameter['active']) ? 'active' : 'Inactive' ?>">
-                                                    <?= ($parameter['active']) ? 'Active' : 'Inactive' ?>
-                                                </span></td>
-                                            <td class="num"><?= date('d.m.Y', strtotime($parameter['updated_at'])) ?></td>
-                                            <td>
-                                                <div class="row row-end">
-                                                    <a class="btn btn-ghost btn-sm" href=<?= "/parameters/edit?{$parameter['id']}" ?>>Edit</a>
-                                                    <form action="" method="post">
-                                                        <button class="btn btn-ghost btn-sm" type="submit" name="active"
-                                                            value=<?= $parameter['active'] ? 1 : 0 ?>><?= $parameter['active'] ? 'Deactivate' : 'Activate' ?></button>
-                                                        <input type="hidden" name="id" value=<?= "{$parameter['id']}" ?>>
-                                                        <input type="hidden" name="bulk_edit" value="true">
+                                    <?php if (!($parametersCount > 0)) : ?>
+                                        <div class="table-error-div">
+                                            <p class="error-text"> <?= $emptyMessage ?></p>
+                                        </div>
+                                    <?php else : ?>
+                                        <?php foreach ($parameters as $parameter) : ?>
+                                            <tr>
+                                                <td>
+                                                    <a href=<?= "/parameters/edit?{$parameter['id']}" ?>><?= htmlspecialchars($parameter['name']) ?></a>
+                                                    <div class="t-caption"><?= htmlspecialchars($parameter['description']) ?></div>
+                                                </td>
+                                                <td><span class="mono"><?= htmlspecialchars($parameter['short_code']) ?></span></td>
+                                                <td><?= htmlspecialchars($parameter['measurement_unit']) ?></td>
+                                                <td>
+                                                    <div class="row">
+                                                        <a class="tag" href="#">RAW · 6.5–8.5</a>
+                                                        <a class="tag" href="#">FILT · 6.8–7.8</a>
+                                                        <a class="tag" href="#">COND · no limits</a>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-<?= ($parameter['active']) ? 'active' : 'Inactive' ?>">
+                                                        <?= ($parameter['active']) ? 'Active' : 'Inactive' ?>
+                                                    </span></td>
+                                                <td class="num"><?= date('d.m.Y', strtotime($parameter['updated_at'])) ?></td>
+                                                <td>
+                                                    <div class="row row-end">
+                                                        <a class="btn btn-ghost btn-sm" href=<?= "/parameters/edit?{$parameter['id']}" ?>>Edit</a>
+                                                        <form action="" method="post">
+                                                            <button class="btn btn-ghost btn-sm" type="submit" name="active"
+                                                                value=<?= $parameter['active'] ? 1 : 0 ?>><?= $parameter['active'] ? 'Deactivate' : 'Activate' ?></button>
+                                                            <input type="hidden" name="id" value=<?= "{$parameter['id']}" ?>>
+                                                            <input type="hidden" name="bulk_edit" value="true">
 
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach ?>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach ?>
+                                    <?php endif ?>
                                 </tbody>
                             </table>
                         </div>

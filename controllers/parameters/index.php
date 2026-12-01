@@ -37,6 +37,9 @@ $filter = [
 
 $string = http_build_query($filter, '', '?');
 
+### If parametersCount is 0 render emptyMessage
+$emptyMessage = 'No parameters found. Try adding new parameters first!';
+
 ### Default filter variables before GET request
 
 $searchFilter = '';
@@ -69,6 +72,9 @@ if (isset($_GET['search']) && $_GET['search'] == 'true') {
 
 
     $parametersCount = count($parameters);
+
+    ### If parametersCount is 0 on filtering render emptyMessage
+    $emptyMessage = 'No parameters found. Try different filters!';
 }
 
 
@@ -88,11 +94,6 @@ if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] == 'true') {
 
     $params['id'] = (int)$params['id'];
     $params['active'] = (int)$params['active'];
-
-    #dd($params);
-
-    ### If statusFilter is not 'all' transform to int
-
 
 
     Parameter::bulkParameterEdit($db, $params);
