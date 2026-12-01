@@ -27,6 +27,10 @@ $users = $user->getAllUsers($db);
 $usersCount = count($users);
 $allUsersCount = $usersCount;
 
+### If usersCount is 0 render emptyMessage
+$emptyMessage = 'No users found. Try adding new users first!';
+
+
 $activeUsers = $user->getAllActiveUsers($db, 1);
 $activeUsersCount = count($activeUsers);
 
@@ -77,6 +81,9 @@ if (isset($_GET['search']) && $_GET['search'] == 'true') {
 
     ### Get all users inside current filter
     $allUsersCount = $user::countUsers($allUsers);
+
+    ### If usersCount is 0 on filtering render emptyMessage
+    $emptyMessage = 'No users found. Try differant filters!';
 }
 
 ### Bulk Edit of a user

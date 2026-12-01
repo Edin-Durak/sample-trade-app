@@ -94,54 +94,60 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach ($users as $user) : ?>
-                                        <tr>
-                                            <td>
-                                                <div class="row row-nowrap">
-                                                    <span class="avatar" aria-hidden="true">
-                                                        <?=
-                                                        mb_substr($user['first_name'], 0, 1) . ((isset($user['last_name'])) ? mb_substr($user['last_name'], 0, 1) : '')
-                                                        ?>
-                                                    </span>
-                                                    <span>
-                                                        <span class="table-link"><?= htmlspecialchars($user['first_name']) . ' ' . ((isset($user['last_name'])) ? htmlspecialchars($user['last_name']) : '') ?></span>
-                                                        <?php if ($user['role_id'] == 1) : ?>
-                                                            <span class="cell-sub">Laboratory manager</span>
-                                                        <?php elseif ($user['role_id'] == 2) : ?>
-                                                            <span class="cell-sub">Laboratory technician</span>
-                                                        <?php endif ?>
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td><?= htmlspecialchars($user['email_address']) ?></td>
-                                            <?php if ($user['role_id'] == 1) : ?>
-                                                <td><span class="tag">Administrator</span></td>
-                                            <?php elseif ($user['role_id'] == 2) : ?>
-                                                <td><span class="tag">Laboratory technician</span></td>
-                                            <?php endif ?>
-                                            <td><span class="badge badge-<?= ($user['is_active']) ? 'active' : 'inactive' ?>"><?= ($user['is_active']) ? 'Active' : 'Inactive' ?></span></td>
-                                            <td class="num nowrap"><?= date('d.m.Y', strtotime($user['created_at'])) ?></td>
-                                            <td class="col-actions">
-                                                <details class="row-menu">
-                                                    <summary class="icon-btn" aria-label="Actions for <?= htmlspecialchars($user['first_name']) . ' ' . ((isset($user['last_name'])) ? htmlspecialchars($user['last_name']) : '') ?>" aria-haspopup="menu">
-                                                        <span aria-hidden="true">···</span>
-                                                    </summary>
-                                                    <div class="dropdown-menu" role="menu">
-                                                        <form action="" method="post">
-                                                            <button class="dropdown-item" type="submit" value="<?= $user['role_id'] ?>" name="role_id" role="menuitem">Change role</button>
-                                                            <button class="dropdown-item" type="submit" role="menuitem" name="is_active" value="<?= $user['is_active'] ?>"><?= $user['is_active'] ? 'Deactivate account…' : 'Activate account…' ?></button>
-                                                            <div class="dropdown-divider"></div>
-                                                            <button class="dropdown-item is-danger" type="submit" name="delete" value="delete" role="menuitem">Delete account…</button>
-
-                                                            <input type="hidden" name="id" value="<?= $user['id'] ?>">
-                                                            <input type="hidden" name="bulk_edit" value="true">
-                                                        </form>
+                                    <?php if (!($usersCount > 0)) : ?>
+                                        <div class="table-error-div">
+                                            <p class="error-text"> <?= $emptyMessage ?></p>
+                                        </div>
+                                    <?php else : ?>
+                                        <?php foreach ($users as $user) : ?>
+                                            <tr>
+                                                <td>
+                                                    <div class="row row-nowrap">
+                                                        <span class="avatar" aria-hidden="true">
+                                                            <?=
+                                                            mb_substr($user['first_name'], 0, 1) . ((isset($user['last_name'])) ? mb_substr($user['last_name'], 0, 1) : '')
+                                                            ?>
+                                                        </span>
+                                                        <span>
+                                                            <span class="table-link"><?= htmlspecialchars($user['first_name']) . ' ' . ((isset($user['last_name'])) ? htmlspecialchars($user['last_name']) : '') ?></span>
+                                                            <?php if ($user['role_id'] == 1) : ?>
+                                                                <span class="cell-sub">Laboratory manager</span>
+                                                            <?php elseif ($user['role_id'] == 2) : ?>
+                                                                <span class="cell-sub">Laboratory technician</span>
+                                                            <?php endif ?>
+                                                        </span>
                                                     </div>
-                                                </details>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach ?>
+                                                </td>
+                                                <td><?= htmlspecialchars($user['email_address']) ?></td>
+                                                <?php if ($user['role_id'] == 1) : ?>
+                                                    <td><span class="tag">Administrator</span></td>
+                                                <?php elseif ($user['role_id'] == 2) : ?>
+                                                    <td><span class="tag">Laboratory technician</span></td>
+                                                <?php endif ?>
+                                                <td><span class="badge badge-<?= ($user['is_active']) ? 'active' : 'inactive' ?>"><?= ($user['is_active']) ? 'Active' : 'Inactive' ?></span></td>
+                                                <td class="num nowrap"><?= date('d.m.Y', strtotime($user['created_at'])) ?></td>
+                                                <td class="col-actions">
+                                                    <details class="row-menu">
+                                                        <summary class="icon-btn" aria-label="Actions for <?= htmlspecialchars($user['first_name']) . ' ' . ((isset($user['last_name'])) ? htmlspecialchars($user['last_name']) : '') ?>" aria-haspopup="menu">
+                                                            <span aria-hidden="true">···</span>
+                                                        </summary>
+                                                        <div class="dropdown-menu" role="menu">
+                                                            <form action="" method="post">
+                                                                <button class="dropdown-item" type="submit" value="<?= $user['role_id'] ?>" name="role_id" role="menuitem">Change role</button>
+                                                                <button class="dropdown-item" type="submit" role="menuitem" name="is_active" value="<?= $user['is_active'] ?>"><?= $user['is_active'] ? 'Deactivate account…' : 'Activate account…' ?></button>
+                                                                <div class="dropdown-divider"></div>
+                                                                <button class="dropdown-item is-danger" type="submit" name="delete" value="delete" role="menuitem">Delete account…</button>
 
+                                                                <input type="hidden" name="id" value="<?= $user['id'] ?>">
+                                                                <input type="hidden" name="bulk_edit" value="true">
+                                                            </form>
+                                                        </div>
+                                                    </details>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach ?>
+
+                                    <?php endif ?>
                                 </tbody>
                             </table>
                         </div>
