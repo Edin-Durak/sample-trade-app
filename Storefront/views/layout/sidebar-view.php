@@ -45,7 +45,7 @@
 
             <div class="nav-group">
                 <span class="nav-heading">Laboratory configuration</span>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
+                <a class="nav-link <?php isActiveUrl($currentPageUri, '/sample-types') ?>" href="/sample-types">
                     <span class="icon icon-sample-types" aria-hidden="true"></span>Sample Types
                 </a>
                 <a class="nav-link <?php isActiveUrl($currentPageUri, '/parameters') ?>" href="/parameters">

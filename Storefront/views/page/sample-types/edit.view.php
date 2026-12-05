@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<?php require __DIR__ . '/../meta/head.view.php'; ?>
+
+<body>
+    <div class="app">
+        <?php require __DIR__ . '/../../layout/sidebar-view.php'; ?>
+
+        <div class="main">
+            <?php require __DIR__ . '/../../layout/header.view.php'; ?>
+
+            <main class="content">
+                <div class="stack">
+
+                    <div class="stack stack-sm">
+                        <nav aria-label="Breadcrumb">
+                            <div class="row">
+                                <a href="/">Dashboard</a>
+                                <span class="text-secondary" aria-hidden="true">/</span>
+                                <a href="/sample-types">Sample types</a>
+                                <span class="text-secondary" aria-hidden="true">/</span>
+                                <span aria-current="page">Water After Demineralization</span>
+                            </div>
+                        </nav>
+
+                        <div class="page-header">
+                            <div class="page-heading">
+                                <h1 class="page-title">Edit Water After Demineralization</h1>
+                                <p class="page-subtitle">Update the sample type definition. Parameter limits are edited on Configure parameters.</p>
+                            </div>
+                            <div class="page-actions">
+                                <a class="btn btn-secondary" href="/sample-types/config?id=3">Configure parameters</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="layers" aria-label="Configuration steps">
+                        <div class="layer is-current">
+                            <span class="layer-num">1</span>
+                            <div>
+                                <div class="layer-title">Define the sample type</div>
+                                <div class="layer-text">Name, code and sampling point.</div>
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <span class="layer-num">2</span>
+                            <div>
+                                <div class="layer-title">Configure parameters</div>
+                                <div class="layer-text">Choose parameters and set limits for this type.</div>
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <span class="layer-num">3</span>
+                            <div>
+                                <div class="layer-title">Use it</div>
+                                <div class="layer-text">Technicians can then record samples of this type.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HARDCODED DEMO VALUES — replace with PHP variables later -->
+                    <form class="card" method="post" action="" novalidate style="max-width: 820px">
+                        <div class="card-header">
+                            <h2 class="card-title">Sample type</h2>
+                            <span class="t-caption"><span class="req">*</span> Required field</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label class="label" for="name">Sample type name<span class="req" aria-hidden="true">*</span></label>
+                                    <input class="input" id="name" name="name" type="text" value="Water After Demineralization">
+                                </div>
+
+                                <div class="field">
+                                    <label class="label" for="short_code">Unique short code<span class="req" aria-hidden="true">*</span></label>
+                                    <input class="input mono" id="short_code" name="short_code" type="text" maxlength="8" value="DEM">
+                                    <span class="help">2–8 capital letters or digits, unique across sample types.</span>
+                                </div>
+
+                                <div class="field span-2">
+                                    <label class="label" for="sampling_point">Process location or sampling point<span class="req" aria-hidden="true">*</span></label>
+                                    <input class="input" id="sampling_point" name="sampling_point" type="text" value="SP-07 · Mixed-bed polisher outlet">
+                                    <span class="help">Pre-filled on new samples of this type; technicians can adjust it per sample.</span>
+                                </div>
+
+                                <div class="field span-2">
+                                    <label class="label" for="description">Description<span class="req" aria-hidden="true">*</span></label>
+                                    <textarea class="textarea" id="description" name="description" rows="3">Demineralized make-up water for the boiler cycle.</textarea>
+                                </div>
+
+                                <div class="field span-2">
+                                    <span class="label">Status</span>
+                                    <label class="switch">
+                                        <input type="checkbox" name="active" value="1" checked>
+                                        <span>Active — available for new samples</span>
+                                    </label>
+                                    <span class="help">Inactive types are not offered for new samples. Samples already recorded stay accessible.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="row row-end">
+                                <a class="btn btn-secondary" href="/sample-types">Cancel</a>
+                                <input type="hidden" name="edit_sample_type" value="true">
+                                <input type="hidden" name="id" value="3">
+                                <button class="btn btn-primary" type="submit">Save changes</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
