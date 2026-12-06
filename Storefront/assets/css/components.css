@@ -172,54 +172,64 @@ a.btn:focus-visible {
   cursor: not-allowed;
 }
 
-.btn-primary {
+.btn-primary,
+a.btn-primary {
   color: var(--color-surface);
   background: var(--color-primary);
 }
 
-.btn-secondary {
+.btn-secondary,
+a.btn-secondary {
   color: var(--color-text);
   background: var(--color-surface);
   border-color: var(--color-border-strong);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+a.btn-secondary:hover {
   color: var(--color-text);
   background: var(--color-surface-muted);
 }
 
-.btn-danger {
+.btn-danger,
+a.btn-danger {
   color: var(--color-surface);
   background: var(--color-danger);
 }
 
-.btn-danger:hover {
+.btn-danger:hover,
+a.btn-danger:hover {
   background: #991b1b;
 }
 
-.btn-ghost {
+.btn-ghost,
+a.btn-ghost {
   color: var(--color-text-secondary);
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
 
-.btn-ghost:hover {
+.btn-ghost:hover,
+a.btn-ghost:hover {
   color: var(--color-text);
   background: var(--color-surface-muted);
 }
 
-.btn-sm {
+.btn-sm,
+a.btn-sm {
   height: var(--control-height-small);
   padding: 0 var(--spacing-3);
   font-size: var(--font-size-label);
 }
 
-.btn-block {
+.btn-block,
+a.btn-block {
   width: 100%;
 }
 
-.link-btn {
+.link-btn,
+a.link-btn {
   height: auto;
   padding: 0;
   color: var(--color-primary);
@@ -231,7 +241,8 @@ a.btn:focus-visible {
   cursor: pointer;
 }
 
-.link-btn:hover {
+.link-btn:hover,
+a.link-btn:hover {
   color: var(--color-primary-dark);
   background: transparent;
   text-decoration: underline;
@@ -990,9 +1001,9 @@ label.btn {
 }
 
 .switch input::after {
-  content: "";
+  content: '';
   position: absolute;
-  top: 2px;
+  top: 1px;
   left: 2px;
   width: 16px;
   height: 16px;
@@ -1004,6 +1015,7 @@ label.btn {
 
 .switch input:checked {
   background: var(--color-primary);
+  color: transparent;
 }
 
 .switch input:checked::after {
