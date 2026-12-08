@@ -80,130 +80,46 @@
                                 </thead>
                                 <tbody>
                                     <!-- HARDCODED DEMO ROWS — replace with PHP foreach later -->
-                                    <tr>
-                                        <td>
-                                            <a class="table-link" href="/sample-types/edit?id=1">Raw Incoming Water</a>
-                                            <span class="cell-sub">SP-01 · Raw water intake header</span>
-                                        </td>
-                                        <td><span class="mono">RIW</span></td>
-                                        <td>River water entering the plant before any treatment.</td>
-                                        <td class="col-num">
-                                            <span class="cell-strong">4</span>
-                                            <span class="cell-sub">3 required</span>
-                                        </td>
-                                        <td><span class="badge badge-active">Active</span></td>
-                                        <td class="num nowrap">14.09.2026</td>
-                                        <td class="col-actions">
-                                            <details class="row-menu">
-                                                <summary class="icon-btn" aria-label="Actions for Raw Incoming Water" aria-haspopup="menu">
-                                                    <span aria-hidden="true">···</span>
-                                                </summary>
-                                                <div class="dropdown-menu" role="menu">
-                                                    <a class="dropdown-item" href="/sample-types/config?id=1" role="menuitem">Configure parameters</a>
-                                                    <a class="dropdown-item" href="/sample-types/edit?id=1" role="menuitem">Edit sample type</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <form action="" method="post">
-                                                        <button class="dropdown-item is-danger" type="submit" name="active" value="1" role="menuitem">Deactivate…</button>
-                                                        <input type="hidden" name="id" value="1">
-                                                        <input type="hidden" name="bulk_edit" value="true">
-                                                    </form>
-                                                </div>
-                                            </details>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <a class="table-link" href="/sample-types/edit?id=2">Water After Filtration</a>
-                                            <span class="cell-sub">SP-04 · Sand filter outlet</span>
-                                        </td>
-                                        <td><span class="mono">FLT</span></td>
-                                        <td>Clarified water leaving the multimedia sand filters.</td>
-                                        <td class="col-num">
-                                            <span class="cell-strong">5</span>
-                                            <span class="cell-sub">4 required</span>
-                                        </td>
-                                        <td><span class="badge badge-active">Active</span></td>
-                                        <td class="num nowrap">14.09.2026</td>
-                                        <td class="col-actions">
-                                            <details class="row-menu">
-                                                <summary class="icon-btn" aria-label="Actions for Water After Filtration" aria-haspopup="menu">
-                                                    <span aria-hidden="true">···</span>
-                                                </summary>
-                                                <div class="dropdown-menu" role="menu">
-                                                    <a class="dropdown-item" href="/sample-types/config?id=2" role="menuitem">Configure parameters</a>
-                                                    <a class="dropdown-item" href="/sample-types/edit?id=2" role="menuitem">Edit sample type</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <form action="" method="post">
-                                                        <button class="dropdown-item is-danger" type="submit" name="active" value="1" role="menuitem">Deactivate…</button>
-                                                        <input type="hidden" name="id" value="2">
-                                                        <input type="hidden" name="bulk_edit" value="true">
-                                                    </form>
-                                                </div>
-                                            </details>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <a class="table-link" href="/sample-types/edit?id=3">Water After Demineralization</a>
-                                            <span class="cell-sub">SP-07 · Mixed-bed polisher outlet</span>
-                                        </td>
-                                        <td><span class="mono">DEM</span></td>
-                                        <td>Demineralized make-up water for the boiler cycle.</td>
-                                        <td class="col-num">
-                                            <span class="cell-strong">6</span>
-                                            <span class="cell-sub">5 required</span>
-                                        </td>
-                                        <td><span class="badge badge-active">Active</span></td>
-                                        <td class="num nowrap">02.10.2026</td>
-                                        <td class="col-actions">
-                                            <details class="row-menu">
-                                                <summary class="icon-btn" aria-label="Actions for Water After Demineralization" aria-haspopup="menu">
-                                                    <span aria-hidden="true">···</span>
-                                                </summary>
-                                                <div class="dropdown-menu" role="menu">
-                                                    <a class="dropdown-item" href="/sample-types/config?id=3" role="menuitem">Configure parameters</a>
-                                                    <a class="dropdown-item" href="/sample-types/edit?id=3" role="menuitem">Edit sample type</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <form action="" method="post">
-                                                        <button class="dropdown-item is-danger" type="submit" name="active" value="1" role="menuitem">Deactivate…</button>
-                                                        <input type="hidden" name="id" value="3">
-                                                        <input type="hidden" name="bulk_edit" value="true">
-                                                    </form>
-                                                </div>
-                                            </details>
-                                        </td>
-                                    </tr>
-                                    <tr class="muted-row">
-                                        <td>
-                                            <a class="table-link" href="/sample-types/edit?id=6">Cooling Tower Make-up</a>
-                                            <span class="cell-sub">SP-20 · Cooling tower make-up line</span>
-                                        </td>
-                                        <td><span class="mono">CTM</span></td>
-                                        <td>Retired sampling point. Kept so historical samples stay readable.</td>
-                                        <td class="col-num">
-                                            <span class="cell-strong">3</span>
-                                            <span class="cell-sub">2 required</span>
-                                        </td>
-                                        <td><span class="badge badge-inactive">Inactive</span></td>
-                                        <td class="num nowrap">11.06.2026</td>
-                                        <td class="col-actions">
-                                            <details class="row-menu">
-                                                <summary class="icon-btn" aria-label="Actions for Cooling Tower Make-up" aria-haspopup="menu">
-                                                    <span aria-hidden="true">···</span>
-                                                </summary>
-                                                <div class="dropdown-menu" role="menu">
-                                                    <a class="dropdown-item" href="/sample-types/config?id=6" role="menuitem">Configure parameters</a>
-                                                    <a class="dropdown-item" href="/sample-types/edit?id=6" role="menuitem">Edit sample type</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <form action="" method="post">
-                                                        <button class="dropdown-item" type="submit" name="active" value="0" role="menuitem">Activate</button>
-                                                        <input type="hidden" name="id" value="6">
-                                                        <input type="hidden" name="bulk_edit" value="true">
-                                                    </form>
-                                                </div>
-                                            </details>
-                                        </td>
-                                    </tr>
+                                    <?php foreach ($sampleTypes as $sampleType) : ?>
+                                        <tr>
+                                            <td>
+                                                <a class="table-link" href="/sample-types/edit?id=<?= $sampleType['id'] ?>"><?= htmlspecialchars($sampleType['name']) ?></a>
+                                                <span class="cell-sub"><?= htmlspecialchars($sampleType['sampling_point']) ?></span>
+                                            </td>
+                                            <td><span class="mono"><?= htmlspecialchars($sampleType['short_code']) ?></span></td>
+                                            <td>
+                                                <?php if ($sampleType['description']) : ?>
+                                                    <?= htmlspecialchars($sampleType['description']) ?>
+                                                <?php endif ?>
+                                            </td>
+                                            <td class="col-num">
+                                                <span class="cell-strong">4</span>
+                                                <span class="cell-sub">3 required</span>
+                                            </td>
+                                            <td><span class="badge <?= $sampleType['active'] ? 'badge-active' : 'badge-inactive' ?>"><?= $sampleType['active'] ? 'Active' : 'Inactive' ?></span></td>
+                                            <td class="num nowrap">
+                                                <?= date('d.m.Y', strtotime($sampleType['updated_at'])) ?>
+                                            </td>
+                                            <td class="col-actions">
+                                                <details class="row-menu">
+                                                    <summary class="icon-btn" aria-label="Actions for Raw Incoming Water" aria-haspopup="menu">
+                                                        <span aria-hidden="true">···</span>
+                                                    </summary>
+                                                    <div class="dropdown-menu" role="menu">
+                                                        <a class="dropdown-item" href="/sample-types/config?id=1" role="menuitem">Configure parameters</a>
+                                                        <a class="dropdown-item" href="/sample-types/edit?id=1" role="menuitem">Edit sample type</a>
+                                                        <div class="dropdown-divider"></div>
+                                                        <form action="" method="post">
+                                                            <button class="dropdown-item is-danger" type="submit" name="active" value="1" role="menuitem">Deactivate…</button>
+                                                            <input type="hidden" name="id" value="1">
+                                                            <input type="hidden" name="bulk_edit" value="true">
+                                                        </form>
+                                                    </div>
+                                                </details>
+                                            </td>
+                                        </tr>
+
+                                    <?php endforeach ?>
                                 </tbody>
                             </table>
                         </div>

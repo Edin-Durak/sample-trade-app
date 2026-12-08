@@ -18,6 +18,11 @@ if ($userRole !== 1) {
     abort(401);
 }
 
+$sampleType = new SampleType();
+$sampleTypes = $sampleType->getAllSampleTypes($db);
+
+#dd($sampleTypes);
+
 ### PHP data logic goes here later (list, filters, bulk activate/deactivate)
 
 require './Storefront/views/page/sample-types/index.view.php';

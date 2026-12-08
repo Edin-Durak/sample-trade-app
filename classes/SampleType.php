@@ -17,4 +17,12 @@ class SampleType
             ]
         );
     }
+
+    public function getAllSampleTypes($db)
+    {
+
+        $sampleTypes = $db->query('SELECT * from sample_types')->get();
+
+        return $sampleTypes;
+    }
 }
