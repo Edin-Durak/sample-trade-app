@@ -66,29 +66,62 @@
                             <div class="form-grid">
                                 <div class="field">
                                     <label class="label" for="name">Sample type name<span class="req" aria-hidden="true">*</span></label>
-                                    <input class="input" id="name" name="name" type="text" placeholder="e.g. Boiler Feed Water" value="">
+                                    <input class="input" id="name" name="name" type="text" placeholder="e.g. Boiler Feed Water"
+                                        <?php if ($name) : ?>
+                                        value="<?= htmlspecialchars($name) ?>"
+                                        <?php else : ?>
+                                        value=""
+                                        <?php endif ?>>
+                                    <?php if (isset($errors['nameErrorMessage'])) : ?>
+                                        <p class="alert danger">
+                                            <?= $errors['nameErrorMessage']; ?>
+                                        </p>
+                                    <?php endif ?>
                                 </div>
 
                                 <div class="field">
                                     <label class="label" for="short_code">Unique short code<span class="req" aria-hidden="true">*</span></label>
-                                    <input class="input mono" id="short_code" name="short_code" type="text" maxlength="8" placeholder="e.g. BFW" value="">
+                                    <input class="input mono" id="short_code" name="short_code" type="text" maxlength="8" placeholder="e.g. BFW"
+                                        <?php if ($shortCode) : ?>
+                                        value="<?= htmlspecialchars($shortCode) ?>"
+                                        <?php else : ?>
+                                        value=""
+                                        <?php endif ?>>
                                     <span class="help">2–8 capital letters or digits, unique across sample types.</span>
+
+                                    <?php if (isset($errors['shortCodeErrorMessage'])) : ?>
+                                        <p class="alert danger">
+                                            <?= $errors['shortCodeErrorMessage']; ?>
+                                        </p>
+                                    <?php endif ?>
                                 </div>
 
                                 <div class="field span-2">
                                     <label class="label" for="sampling_point">Process location or sampling point<span class="req" aria-hidden="true">*</span></label>
-                                    <input class="input" id="sampling_point" name="sampling_point" type="text" placeholder="e.g. SP-09 · Feedwater pump discharge" value="">
+                                    <input class="input" id="sampling_point" name="sampling_point" type="text" placeholder="e.g. SP-09 · Feedwater pump discharge"
+                                        <?php if ($samplingPoint) : ?>
+                                        value="<?= htmlspecialchars($samplingPoint) ?>"
+                                        <?php else : ?>
+                                        value=""
+                                        <?php endif ?>>
                                     <span class="help">Pre-filled on new samples of this type; technicians can adjust it per sample.</span>
+                                    <?php if (isset($errors['samplingPointErrorMessage'])) : ?>
+                                        <p class="alert danger">
+                                            <?= $errors['samplingPointErrorMessage']; ?>
+                                        </p>
+                                    <?php endif ?>
                                 </div>
 
                                 <div class="field span-2">
-                                    <label class="label" for="description">Description<span class="req" aria-hidden="true">*</span></label>
-                                    <textarea class="textarea" id="description" name="description" rows="3" placeholder="Which stage of the process this sample represents"></textarea>
+                                    <label class="label" for="description">Description</label>
+                                    <textarea class="textarea" id="description" name="description" rows="3" placeholder="Which stage of the process this sample represents"><?= htmlspecialchars($description ?? '') ?></textarea>
+
                                 </div>
 
                                 <div class="field span-2">
                                     <span class="label">Status</span>
                                     <label class="switch">
+                                        <input type="hidden" name="active" value="0">
                                         <input type="checkbox" name="active" value="1" checked>
                                         <span>Active — available for new samples</span>
                                     </label>
