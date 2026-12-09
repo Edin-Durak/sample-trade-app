@@ -48,7 +48,7 @@
                         </div>
                     </div>
 
-                    <section class="card card-flush">
+                    <section class="card card-menu">
                         <form id="sample-types-filter" class="card-body form-grid grid-3" method="get" action="" role="search">
                             <div class="field">
                                 <label class="label" for="q">Search</label>
@@ -79,7 +79,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- HARDCODED DEMO ROWS — replace with PHP foreach later -->
                                     <?php foreach ($sampleTypes as $sampleType) : ?>
                                         <tr>
                                             <td>
@@ -106,11 +105,18 @@
                                                         <span aria-hidden="true">···</span>
                                                     </summary>
                                                     <div class="dropdown-menu" role="menu">
-                                                        <a class="dropdown-item" href="/sample-types/config?id=1" role="menuitem">Configure parameters</a>
-                                                        <a class="dropdown-item" href="/sample-types/edit?id=1" role="menuitem">Edit sample type</a>
+                                                        <a class="dropdown-item" href="/sample-types/config?id=<?= $sampleType['id'] ?>" role="menuitem">Configure parameters</a>
+                                                        <a class="dropdown-item" href="/sample-types/edit?id=<?= $sampleType['id'] ?>" role="menuitem">Edit sample type</a>
                                                         <div class="dropdown-divider"></div>
                                                         <form action="" method="post">
-                                                            <button class="dropdown-item is-danger" type="submit" name="active" value="1" role="menuitem">Deactivate…</button>
+                                                            <button class="dropdown-item <?= $sampleType['active'] ? 'is-danger' : '' ?>" type="submit" name="active" role="menuitem"
+                                                                <?php if ($sampleType['active']) : ?>
+                                                                value="1"
+                                                                <?php else : ?>
+                                                                value="0"
+                                                                <?php endif ?>>
+                                                                <?= $sampleType['active'] ? 'Deactivate…' : 'Activate…' ?>
+                                                            </button>
                                                             <input type="hidden" name="id" value="1">
                                                             <input type="hidden" name="bulk_edit" value="true">
                                                         </form>
@@ -118,14 +124,13 @@
                                                 </details>
                                             </td>
                                         </tr>
-
                                     <?php endforeach ?>
                                 </tbody>
                             </table>
                         </div>
 
                         <div class="card-footer">
-                            <span class="t-caption">Showing <span class="fw-semibold">4</span> of <span class="fw-semibold">4</span> sample types</span>
+                            <span class="t-caption">Showing <span class="fw-semibold"><?= $sampleTypeCount ?></span> of <span class="fw-semibold"><?= $sampleTypeCount ?></span> sample types</span>
                         </div>
                     </section>
 

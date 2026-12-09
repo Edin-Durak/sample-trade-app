@@ -21,8 +21,29 @@ if ($userRole !== 1) {
 $sampleType = new SampleType();
 $sampleTypes = $sampleType->getAllSampleTypes($db);
 
-#dd($sampleTypes);
+$sampleTypeCount = count($sampleTypes);
 
-### PHP data logic goes here later (list, filters, bulk activate/deactivate)
+#dd($_POST);
+
+# Current page URI to keep filters active on Bulk Edit
+$currentPageUri = $_SERVER['REQUEST_URI'];
+
+### Bulk Edit on listing
+
+if (isset($_POST) && $_POST['bulk_edit'] === 'true') {
+
+    if (!($user->isActive) || ($user->roleId !== 1)) {
+        abort(401);
+    }
+
+    $params = $_POST;
+
+    $params['active'] = (int) $params['active'];
+
+    SampleType::bulkEditSampleType($db, $params);
+
+    header("Location: $currentPageUri");
+    exit();
+}
 
 require './Storefront/views/page/sample-types/index.view.php';

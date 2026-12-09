@@ -18,11 +18,35 @@ class SampleType
         );
     }
 
-    public function getAllSampleTypes($db)
+    public static function getAllSampleTypes($db)
     {
 
         $sampleTypes = $db->query('SELECT * from sample_types')->get();
 
         return $sampleTypes;
+    }
+
+    public static function  bulkEditSampleType($db, $params)
+    {
+
+        #dd($params);
+
+        if ($params['active'] === 1) {
+
+            $isActive = 0;
+
+            return $db->query('UPDATE sample_types SET active = :active WHERE id = :id', [
+                'active' => $isActive,
+                'id' => $params['id']
+            ]);
+        } elseif ($params['active'] === 0) {
+
+            $isActive = 1;
+
+            return $db->query('UPDATE sample_types SET active = :active WHERE id = :id', [
+                'active' => $isActive,
+                'id' => $params['id']
+            ]);
+        }
     }
 }
