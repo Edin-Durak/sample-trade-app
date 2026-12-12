@@ -23,14 +23,13 @@ $sampleTypes = $sampleType->getAllSampleTypes($db);
 
 $sampleTypeCount = count($sampleTypes);
 
-#dd($_POST);
 
 # Current page URI to keep filters active on Bulk Edit
 $currentPageUri = $_SERVER['REQUEST_URI'];
 
 ### Bulk Edit on listing
 
-if (isset($_POST) && $_POST['bulk_edit'] === 'true') {
+if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] === 'true') {
 
     if (!($user->isActive) || ($user->roleId !== 1)) {
         abort(401);

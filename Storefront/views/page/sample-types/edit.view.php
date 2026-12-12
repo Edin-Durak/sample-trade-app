@@ -20,17 +20,17 @@
                                 <span class="text-secondary" aria-hidden="true">/</span>
                                 <a href="/sample-types">Sample types</a>
                                 <span class="text-secondary" aria-hidden="true">/</span>
-                                <span aria-current="page">Water After Demineralization</span>
+                                <span aria-current="page"><?= htmlspecialchars($name) ?></span>
                             </div>
                         </nav>
 
                         <div class="page-header">
                             <div class="page-heading">
-                                <h1 class="page-title">Edit Water After Demineralization</h1>
+                                <h1 class="page-title">Edit <?= htmlspecialchars($name) ?></h1>
                                 <p class="page-subtitle">Update the sample type definition. Parameter limits are edited on Configure parameters.</p>
                             </div>
                             <div class="page-actions">
-                                <a class="btn btn-secondary" href="/sample-types/config?id=3">Configure parameters</a>
+                                <a class="btn btn-secondary" href="/sample-types/config?id=<?= $id ?>">Configure parameters</a>
                             </div>
                         </div>
                     </div>
@@ -59,7 +59,6 @@
                         </div>
                     </div>
 
-                    <!-- HARDCODED DEMO VALUES — replace with PHP variables later -->
                     <form class="card" method="post" action="" novalidate style="max-width: 820px">
                         <div class="card-header">
                             <h2 class="card-title">Sample type</h2>
@@ -70,30 +69,46 @@
                             <div class="form-grid">
                                 <div class="field">
                                     <label class="label" for="name">Sample type name<span class="req" aria-hidden="true">*</span></label>
-                                    <input class="input" id="name" name="name" type="text" value="Water After Demineralization">
+                                    <input class="input" id="name" name="name" type="text" value="<?= htmlspecialchars($name) ?>">
+                                    <?php if (isset($errors['nameErrorMessage'])) : ?>
+                                        <p class="alert danger">
+                                            <?= $errors['nameErrorMessage']; ?>
+                                        </p>
+                                    <?php endif ?>
                                 </div>
 
                                 <div class="field">
                                     <label class="label" for="short_code">Unique short code<span class="req" aria-hidden="true">*</span></label>
-                                    <input class="input mono" id="short_code" name="short_code" type="text" maxlength="8" value="DEM">
+                                    <input class="input mono" id="short_code" name="short_code" type="text" maxlength="8" value="<?= htmlspecialchars($shortCode) ?>">
+                                    <?php if (isset($errors['shortCodeErrorMessage'])) : ?>
+                                        <p class="alert danger">
+                                            <?= $errors['shortCodeErrorMessage']; ?>
+                                        </p>
+                                    <?php endif ?>
                                     <span class="help">2–8 capital letters or digits, unique across sample types.</span>
                                 </div>
 
                                 <div class="field span-2">
                                     <label class="label" for="sampling_point">Process location or sampling point<span class="req" aria-hidden="true">*</span></label>
-                                    <input class="input" id="sampling_point" name="sampling_point" type="text" value="SP-07 · Mixed-bed polisher outlet">
+                                    <input class="input" id="sampling_point" name="sampling_point" type="text" value="<?= htmlspecialchars($shortCode) ?>">
+                                    <?php if (isset($errors['samplingPointErrorMessage'])) : ?>
+                                        <p class="alert danger">
+                                            <?= $errors['samplingPointErrorMessage']; ?>
+                                        </p>
+                                    <?php endif ?>
                                     <span class="help">Pre-filled on new samples of this type; technicians can adjust it per sample.</span>
                                 </div>
 
                                 <div class="field span-2">
                                     <label class="label" for="description">Description<span class="req" aria-hidden="true">*</span></label>
-                                    <textarea class="textarea" id="description" name="description" rows="3">Demineralized make-up water for the boiler cycle.</textarea>
+                                    <textarea class="textarea" id="description" name="description" rows="3"><?= htmlspecialchars($description) ?></textarea>
                                 </div>
 
                                 <div class="field span-2">
                                     <span class="label">Status</span>
                                     <label class="switch">
-                                        <input type="checkbox" name="active" value="1" checked>
+                                        <input type="checkbox" name="active" value="<?= $active ?>"
+                                            <?= $active ? 'checked' : '' ?>>
                                         <span>Active — available for new samples</span>
                                     </label>
                                     <span class="help">Inactive types are not offered for new samples. Samples already recorded stay accessible.</span>
@@ -105,7 +120,7 @@
                             <div class="row row-end">
                                 <a class="btn btn-secondary" href="/sample-types">Cancel</a>
                                 <input type="hidden" name="edit_sample_type" value="true">
-                                <input type="hidden" name="id" value="3">
+                                <input type="hidden" name="id" value="<?= $id ?>">
                                 <button class="btn btn-primary" type="submit">Save changes</button>
                             </div>
                         </div>

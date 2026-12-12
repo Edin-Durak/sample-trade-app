@@ -82,7 +82,7 @@
                                     <?php foreach ($sampleTypes as $sampleType) : ?>
                                         <tr>
                                             <td>
-                                                <a class="table-link" href="/sample-types/edit?id=<?= $sampleType['id'] ?>"><?= htmlspecialchars($sampleType['name']) ?></a>
+                                                <a class="table-link" href="/sample-types/edit?<?= $sampleType['id'] ?>"><?= htmlspecialchars($sampleType['name']) ?></a>
                                                 <span class="cell-sub"><?= htmlspecialchars($sampleType['sampling_point']) ?></span>
                                             </td>
                                             <td><span class="mono"><?= htmlspecialchars($sampleType['short_code']) ?></span></td>
