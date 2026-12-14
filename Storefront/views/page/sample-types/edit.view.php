@@ -30,7 +30,7 @@
                                 <p class="page-subtitle">Update the sample type definition. Parameter limits are edited on Configure parameters.</p>
                             </div>
                             <div class="page-actions">
-                                <a class="btn btn-secondary" href="/sample-types/config?id=<?= $id ?>">Configure parameters</a>
+                                <a class="btn btn-secondary" href="/sample-types/config?<?= $id ?>">Configure parameters</a>
                             </div>
                         </div>
                     </div>
