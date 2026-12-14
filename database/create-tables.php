@@ -58,6 +58,54 @@ CREATE TABLE IF NOT EXISTS `parameters` (
     )
 ) ENGINE=InnoDB DEFAULT CHARSET={$charset};");
 
+$db->query("
+CREATE TABLE IF NOT EXISTS `sample_types` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL,
+    `short_code` VARCHAR(8) NOT NULL,
+    `sampling_point` VARCHAR(255) NOT NULL,
+    `description` TEXT NULL,
+    `active` TINYINT NOT NULL DEFAULT 1,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_sample_types_name` (`name`),
+    UNIQUE KEY `uq_sample_types_short_code` (`short_code`),
+    CONSTRAINT `chk_sample_types_short_code`
+      CHECK (`short_code` REGEXP '^[A-Z0-9]{2,8}$')
+) ENGINE=InnoDB DEFAULT CHARSET={$charset};");
+
+### Junction table: one sample type can have many parameters,
+### and one parameter can belong to many sample types (many-to-many).
+### Extra columns live here because they describe THE LINK, not the type or the parameter alone.
+$db->query("
+CREATE TABLE IF NOT EXISTS `sample_type_parameters` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `sample_type_id` INT NOT NULL,
+    `parameter_id` INT NOT NULL,
+    `required` TINYINT NOT NULL DEFAULT 0,
+    `minimum` DECIMAL(12,4) NULL,
+    `maximum` DECIMAL(12,4) NULL,
+    `instructions` TEXT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_sample_type_parameter` (`sample_type_id`, `parameter_id`),
+    KEY `fk_stp_sample_type_id` (`sample_type_id`),
+    KEY `fk_stp_parameter_id` (`parameter_id`),
+    CONSTRAINT `fk_stp_sample_type_id`
+      FOREIGN KEY (`sample_type_id`) REFERENCES `sample_types` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_stp_parameter_id`
+      FOREIGN KEY (`parameter_id`) REFERENCES `parameters` (`id`) ON DELETE RESTRICT,
+    CONSTRAINT `chk_stp_limits`
+      CHECK (
+        `minimum` IS NULL
+        OR `maximum` IS NULL
+        OR `minimum` < `maximum`
+      )
+) ENGINE=InnoDB DEFAULT CHARSET={$charset};");
+
+
 $adminRole = $db->query('SELECT id FROM role WHERE id = 1')->find();
 
 if (!$adminRole) {
@@ -92,4 +140,4 @@ if (!$user) {
     );
 }
 
-echo 'role and users tables are created and default admin user is created. parameters table is created.' . PHP_EOL;
+echo 'Tables ready: role, users, parameters, sample_types, sample_type_parameters. Default admin user is seeded if missing.' . PHP_EOL;

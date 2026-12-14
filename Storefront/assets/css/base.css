@@ -347,9 +347,7 @@ textarea {
   border-radius: var(--radius-medium);
   box-shadow: var(--shadow-extra-small);
   appearance: none;
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 textarea {
@@ -440,9 +438,7 @@ input[type='radio'] {
   border: 1.5px solid var(--color-border-strong);
   color: var(--color-surface);
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
+  transition: border-color 0.15s ease, background-color 0.15s ease,
     box-shadow 0.15s ease;
 }
 
@@ -484,6 +480,13 @@ input[type='checkbox']:focus-visible,
 input[type='radio']:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
 }
 
 input[type='checkbox']:checked,
@@ -546,11 +549,8 @@ input[type='reset'] {
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease;
 }
 
 button:hover,

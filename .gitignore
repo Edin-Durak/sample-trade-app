@@ -4,3 +4,6 @@
 
 # Ignore config.local.php file
 /config.local.php
+
+database-relationships.md
+sql-joins-explained.md
