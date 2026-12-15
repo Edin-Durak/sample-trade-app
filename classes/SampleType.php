@@ -169,4 +169,13 @@ class SampleType
             'parameterId' => $params['parameter_id']
         ]);
     }
+
+    public static function deleteParameter($db, $params)
+    {
+
+        return $db->query('DELETE from sample_type_parameters WHERE sample_type_id = :sampleTypeId AND parameter_id = :parameterId', [
+            'sampleTypeId' => $params['sample_type_id'],
+            'parameterId' => $params['remove_parameter_id']
+        ]);
+    }
 }

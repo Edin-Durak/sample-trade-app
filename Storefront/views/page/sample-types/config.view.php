@@ -33,7 +33,7 @@
                             </div>
                             <div class="page-actions">
                                 <a class="btn btn-secondary" href="/sample-types/edit?<?= $id ?>">Cancel</a>
-                                <button class="btn btn-primary" type="submit" form="sample-type-config">Save configuration</button>
+                                <button class="btn btn-primary" type="submit" form="sample-type-config" name="save_configuration" value="true">Save configuration</button>
                             </div>
                         </div>
                     </div>
@@ -186,7 +186,7 @@
                                                             class="icon-btn"
                                                             type="submit"
                                                             name="remove_parameter_id"
-                                                            value="<?= htmlspecialchars((string) $parameterId) ?>"
+                                                            value="<?= htmlspecialchars($parameterId) ?>"
                                                             aria-label="Remove <?= htmlspecialchars($parameterName) ?>">×</button>
                                                     </td>
                                                 </tr>
@@ -203,11 +203,10 @@
                             <div class="card-footer t-caption">
                                 Leave a limit empty if it does not apply. Unit is always taken from the parameter — it cannot be changed here.
                             </div>
-                    </section>
 
-                    <input type="hidden" name="sample_type_id" value="<?= $id ?>">
-                    <input type="hidden" name="save_configuration" value="true">
-                    </form>
+                            <input type="hidden" name="sample_type_id" value="<?= $id ?>">
+                        </form>
+                    </section>
 
                     <div class="grid grid-2">
                         <section class="card">

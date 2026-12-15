@@ -94,6 +94,22 @@ if (isset($_POST['save_configuration']) && $_POST['save_configuration'] === 'tru
     exit;
 }
 
+### Remove assigned parameter
+
+if (isset($_POST['remove_parameter_id'])) {
+
+    if (!($userRole == 1) && !($user->isActive)) {
+        abort(401);
+    }
+
+    $params = $_POST;
+
+    SampleType::deleteParameter($db, $params);
+
+    header("Location: /sample-types/config?{$id}");
+    exit;
+}
+
 ### Get unassigned parameters
 $unassignedParameters = SampleType::getUnassignedParameters($db, $id);
 
