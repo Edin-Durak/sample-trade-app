@@ -7,3 +7,6 @@
 
 database-relationships.md
 sql-joins-explained.md
+
+# Local Cursor rules / agent config (learning workflow stays on this machine)
+.cursor/
