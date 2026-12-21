@@ -106,8 +106,9 @@ if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] == 'true') {
 
     User::bulkEdit($db, $params);
 
-
     // Based on params different message is displayed
+    $actionMessage = null;
+
     if (isset($params['role_id']) && $params['role_id'] == 1) {
 
         $actionMessage = "Profile of {$firstName} {$lastName} is changed from admin to technician.";
@@ -120,13 +121,16 @@ if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] == 'true') {
     } elseif (isset($params['is_active']) && $params['is_active'] == 1) {
 
         $actionMessage = "Profile of {$firstName} {$lastName} is deactivated.";
-    } elseif ($params['delete']) {
+    } elseif (isset($params['delete']) && $params['delete'] == 'delete') {
 
-        $actionMessage = "Profile of {$fistName} {$lastName} is deleted.";
+        $actionMessage = "Profile of {$firstName} {$lastName} is deleted.";
+    }
+
+    if ($actionMessage !== null) {
+        $_SESSION['actionMessage'] = $actionMessage;
     }
 
     header("Location: $currentPageUri");
-    $_SESSION['actionMessage'] = $actionMessage;
     exit();
 }
 
