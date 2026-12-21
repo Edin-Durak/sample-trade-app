@@ -78,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             Parameter::createParameter($db, $name, $shortCode, $description, $measurementUnit, $active, $minimum, $maximum);
 
+            $_SESSION['actionMessage'] = "Parameter {$name} is created succesfully.";
             header("location: /parameters");
             exit();
         }

@@ -69,6 +69,9 @@ if (isset($_POST['edit_sample_type']) && $_POST['edit_sample_type'] === 'true') 
 
     if (empty($errors)) {
         SampleType::editSampleType($db, $params);
+
+
+        $_SESSION['actionMessage'] = "Sample type {$params['name']} is saved succesfully.";
         header("Location: /sample-types/edit?{$params['id']}");
         exit();
     }

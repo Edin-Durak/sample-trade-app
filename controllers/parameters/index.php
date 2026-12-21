@@ -98,6 +98,10 @@ if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] == 'true') {
 
     Parameter::bulkParameterEdit($db, $params);
 
+    $parameter->getParameter($db, $params['id']);
+    $parameterName = $parameter->name;
+
+    $_SESSION['actionMessage'] = $params['active'] ?  "Parameter {$parameterName} is deactivated succesfully." : "Parameter {$parameterName} is activated succesfully.";
     header("Location: $currentPageUri");
     exit();
 }

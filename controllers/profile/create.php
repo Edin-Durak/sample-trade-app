@@ -73,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             User::createUser($db, $firstName, $lastName, $email, $passowrd, $isActive, $roleId);
 
+            $_SESSION['actionMessage'] = "Profile of {$firstName} {$lastName} is created succesfully.";
             header('Location: /profiles');
             exit();
         }
