@@ -71,6 +71,7 @@ if (!empty($_POST) && $_POST['create_sample_type'] === 'true') {
     if (empty($errors)) {
         SampleType::createSampleType($db, $params);
 
+        $_SESSION['actionMessage'] = "Sample type {$params['name']} is created succesfully.";
         header('Location: /sample-types');
         exit;
     }

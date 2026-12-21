@@ -48,6 +48,20 @@
                         </div>
                     </div>
 
+                    <?php if (isset($_SESSION['actionMessage']) && $_SESSION['actionMessage'] != '') : ?>
+                        <div class="alert alert-success w-md-50" role="status">
+                            <div class="alert-body">
+                                <span><?= $_SESSION['actionMessage'] ?></span>
+                            </div>
+                            <button
+                                class="icon-btn alert-dismiss"
+                                type="button"
+                                aria-label="Dismiss message"
+                                onclick="this.closest('.alert').style.display = 'none'">×</button>
+                        </div>
+                        <?php unset($_SESSION['actionMessage']); ?>
+                    <?php endif ?>
+
                     <section class="card card-menu">
                         <form id="sample-types-filter" class="card-body form-grid grid-3" method="get" action="" role="search">
                             <div class="field">
@@ -117,7 +131,7 @@
                                                                 <?php endif ?>>
                                                                 <?= $sampleType['active'] ? 'Deactivate…' : 'Activate…' ?>
                                                             </button>
-                                                            <input type="hidden" name="id" value="1">
+                                                            <input type="hidden" name="id" value="<?= $sampleType['id'] ?>">
                                                             <input type="hidden" name="bulk_edit" value="true">
                                                         </form>
                                                     </div>

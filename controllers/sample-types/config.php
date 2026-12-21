@@ -37,6 +37,8 @@ $active = $sampleType->active;
 $createdAt = $sampleType->createdAt;
 $updatedAt = $sampleType->updatedAt;
 
+$parameter = new Parameter();
+
 ### Add one parameter to this sample type
 if (isset($_POST['add_parameter']) && $_POST['add_parameter'] === 'true') {
 
@@ -48,6 +50,11 @@ if (isset($_POST['add_parameter']) && $_POST['add_parameter'] === 'true') {
 
     if (!empty($params['parameter_id'])) {
         SampleType::addParameter($db, $params);
+
+        $parameter->getParameter($db, $params['parameter_id']);
+        $parameterName = $parameter->name;
+
+        $_SESSION['actionMessage'] = "Parameter {$parameterName} added to {$name} succesfully.";
         header("Location: /sample-types/config?{$id}");
         exit;
     }
@@ -90,6 +97,7 @@ if (isset($_POST['save_configuration']) && $_POST['save_configuration'] === 'tru
         SampleType::editAssignedParameter($db, $assignment);
     }
 
+    $_SESSION['actionMessage'] = "Parameter configuration for {$name} is saved succesfully.";
     header("Location: /sample-types/config?{$id}");
     exit;
 }
@@ -106,6 +114,10 @@ if (isset($_POST['remove_parameter_id'])) {
 
     SampleType::deleteParameter($db, $params);
 
+    $parameter->getParameter($db, $params['remove_parameter_id']);
+    $parameterName = $parameter->name;
+
+    $_SESSION['actionMessage'] = "Parameter {$parameterName} removed from {$name} succesfully.";
     header("Location: /sample-types/config?{$id}");
     exit;
 }

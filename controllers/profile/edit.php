@@ -65,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             User::editProfile($db, $firstName, $lastName, $email, $userRole, $userId);
 
             header('Location: /profile');
+            $_SESSION['actionMessage'] = 'You have successfully saved the changes to your profile.';
             exit();
         }
     }
@@ -90,6 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             User::editPassword($db, $newPassword, $userId);
 
             header('Location: /profile');
+            $_SESSION['actionMessage'] = 'You have successfully changed your profile password.';
             exit();
         }
     }

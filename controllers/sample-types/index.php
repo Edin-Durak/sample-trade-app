@@ -36,11 +36,15 @@ if (isset($_POST['bulk_edit']) && $_POST['bulk_edit'] === 'true') {
     }
 
     $params = $_POST;
-
     $params['active'] = (int) $params['active'];
 
     SampleType::bulkEditSampleType($db, $params);
 
+    $sampleType->getSampleType($db, $params['id']);
+
+    $name = $sampleType->name;
+
+    $_SESSION['actionMessage'] = $params['active'] ? "Sample type {$name} is deactivated." : "Sample type {$name} is activated.";
     header("Location: $currentPageUri");
     exit();
 }

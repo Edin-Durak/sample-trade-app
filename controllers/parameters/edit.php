@@ -95,6 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($errors)) {
             Parameter::editParameter($db, $name, $shortCode, $description, $measurementUnit, $active, $minimum, $maximum, $id);
 
+            $_SESSION['actionMessage'] = "{$name} is saved succesfully";
             header("Location: /parameters/edit?{$id}");
             exit();
         }
