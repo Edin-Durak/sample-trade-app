@@ -59,19 +59,7 @@
                         </div>
                     </div>
 
-                    <?php if (isset($_SESSION['actionMessage']) && $_SESSION['actionMessage'] != '') : ?>
-                        <div class="alert alert-success w-md-50" role="status">
-                            <div class="alert-body">
-                                <span><?= $_SESSION['actionMessage'] ?></span>
-                            </div>
-                            <button
-                                class="icon-btn alert-dismiss"
-                                type="button"
-                                aria-label="Dismiss message"
-                                onclick="this.closest('.alert').style.display = 'none'">×</button>
-                        </div>
-                        <?php unset($_SESSION['actionMessage']); ?>
-                    <?php endif ?>
+                    <?php require __DIR__ . '/../../layout/action-message.view.php'; ?>
 
                     <form class="card" method="post" action="" novalidate style="max-width: 820px">
                         <div class="card-header">
