@@ -9,4 +9,11 @@ class Validator
 
         return strlen($value) >= $min && strlen($value) <= $max;
     }
+
+    public static function number($value)
+    {
+        $value = trim($value);
+
+        return is_numeric($value);
+    }
 }

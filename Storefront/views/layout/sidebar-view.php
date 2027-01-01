@@ -30,16 +30,9 @@
             </div>
 
             <div class="nav-group">
-                <span class="nav-heading">Laboratory operations</span>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '#') ?>" href="#">
-                    <span class="icon icon-samples" aria-hidden="true"></span>Samples
-                </a>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
-                    <span class="icon icon-results" aria-hidden="true"></span>Measurement Results
-                </a>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
-                    <span class="icon icon-actions" aria-hidden="true"></span>Corrective Actions
-                    <span class="nav-count" aria-label="4 not closed">4</span>
+                <span class="nav-heading">Laboratory</span>
+                <a class="nav-link <?php isActiveUrl($currentPageUri, '/measurements') ?>" href="/measurements">
+                    <span class="icon icon-samples" aria-hidden="true"></span>Measurements
                 </a>
             </div>
 
@@ -81,18 +74,12 @@
             </div>
 
             <div class="nav-group">
-                <span class="nav-heading">Laboratory work</span>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
-                    <span class="icon icon-samples" aria-hidden="true"></span>Samples
+                <span class="nav-heading">Laboratory</span>
+                <a class="nav-link <?php isActiveUrl($currentPageUri, '/measurements') ?>" href="/measurements">
+                    <span class="icon icon-samples" aria-hidden="true"></span>Measurements
                 </a>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
-                    <span class="icon icon-record-sample" aria-hidden="true"></span>Record Sample
-                </a>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
-                    <span class="icon icon-results" aria-hidden="true"></span>Measurement Results
-                </a>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/url') ?>" href="#">
-                    <span class="icon icon-actions" aria-hidden="true"></span>Corrective Actions
+                <a class="nav-link <?php isActiveUrl($currentPageUri, '/measurements/create') ?>" href="/measurements/create">
+                    <span class="icon icon-record-sample" aria-hidden="true"></span>New measurement
                 </a>
             </div>
 
