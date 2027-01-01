@@ -105,6 +105,51 @@ CREATE TABLE IF NOT EXISTS `sample_type_parameters` (
       )
 ) ENGINE=InnoDB DEFAULT CHARSET={$charset};");
 
+### One saved laboratory entry: one sample type, one time, one person.
+$db->query("
+CREATE TABLE IF NOT EXISTS `measurements` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `code` VARCHAR(32) NOT NULL,
+    `sample_type_id` INT NOT NULL,
+    `sampling_point` VARCHAR(255) NOT NULL,
+    `measured_at` DATETIME NOT NULL,
+    `measured_by` INT NOT NULL,
+    `notes` TEXT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_measurements_code` (`code`),
+    KEY `fk_measurements_sample_type_id` (`sample_type_id`),
+    KEY `fk_measurements_measured_by` (`measured_by`),
+    CONSTRAINT `fk_measurements_sample_type_id`
+      FOREIGN KEY (`sample_type_id`) REFERENCES `sample_types` (`id`) ON DELETE RESTRICT,
+    CONSTRAINT `fk_measurements_measured_by`
+      FOREIGN KEY (`measured_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET={$charset};");
+
+### Values that belong to one measurement. Limits and unit are copied at save time.
+$db->query("
+CREATE TABLE IF NOT EXISTS `measurement_values` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `measurement_id` INT NOT NULL,
+    `parameter_id` INT NOT NULL,
+    `value` DECIMAL(12,4) NOT NULL,
+    `required` TINYINT NOT NULL DEFAULT 0,
+    `minimum` DECIMAL(12,4) NULL,
+    `maximum` DECIMAL(12,4) NULL,
+    `measurement_unit` VARCHAR(32) NOT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_measurement_parameter` (`measurement_id`, `parameter_id`),
+    KEY `fk_mv_measurement_id` (`measurement_id`),
+    KEY `fk_mv_parameter_id` (`parameter_id`),
+    CONSTRAINT `fk_mv_measurement_id`
+      FOREIGN KEY (`measurement_id`) REFERENCES `measurements` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_mv_parameter_id`
+      FOREIGN KEY (`parameter_id`) REFERENCES `parameters` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET={$charset};");
+
 
 $adminRole = $db->query('SELECT id FROM role WHERE id = 1')->find();
 
@@ -140,4 +185,4 @@ if (!$user) {
     );
 }
 
-echo 'Tables ready: role, users, parameters, sample_types, sample_type_parameters. Default admin user is seeded if missing.' . PHP_EOL;
+echo 'Tables ready: role, users, parameters, sample_types, sample_type_parameters, measurements, measurement_values. Default admin user is seeded if missing.' . PHP_EOL;

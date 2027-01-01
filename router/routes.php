@@ -16,4 +16,7 @@ return [
     '/sample-types/create' => 'controllers/sample-types/create.php',
     '/sample-types/edit' => 'controllers/sample-types/edit.php',
     '/sample-types/config' => 'controllers/sample-types/config.php',
+    '/measurements' => 'controllers/measurements/index.php',
+    '/measurements/create' => 'controllers/measurements/create.php',
+    '/measurements/edit' => 'controllers/measurements/edit.php',
 ];

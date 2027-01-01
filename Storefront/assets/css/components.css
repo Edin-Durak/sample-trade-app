@@ -1061,7 +1061,80 @@ label.btn {
   color: var(--color-text-secondary);
 }
 
+/* ——— Measurement entry rows ——— */
+.measure-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.measure-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.3fr) minmax(160px, 1fr) minmax(170px, 1fr) minmax(160px, 1fr);
+  gap: var(--spacing-4);
+  align-items: start;
+  padding: var(--spacing-4) var(--card-padding);
+  border-bottom: var(--border);
+}
+
+.measure-row:last-child {
+  border-bottom: 0;
+}
+
+.measure-row-head {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: var(--color-background);
+}
+
+.measure-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.measure-meta,
+.measure-explain {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--color-text-secondary);
+}
+
+.measure-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.input-group .input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-addon {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-3);
+  border: 1px solid var(--color-border-strong);
+  border-left: 0;
+  border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  white-space: nowrap;
+}
+
 @media (max-width: 860px) {
+  .measure-row {
+    grid-template-columns: 1fr;
+  }
+
   .grid-2,
   .grid-3,
   .form-grid,
