@@ -17,6 +17,11 @@ $user->getUser($db, $userId);
 $requestUri = $_SERVER['REQUEST_URI'];
 $parseRequestUri = parse_url($requestUri);
 
+### Detail page needs a numeric record id in the URL
+if (!isset($parseRequestUri['query']) || $parseRequestUri['query'] === '') {
+    abort();
+}
+
 $editUriId = $parseRequestUri['query'];
 
 $measurement = new Measurements();

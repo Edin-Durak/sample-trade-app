@@ -30,14 +30,20 @@ $dateFilter = 'all';
 
 if (isset($_GET['search']) && $_GET['search'] == 'true') {
 
-    $params = $_GET;
-    unset($params['search']);
+    $searchFilter = $_GET['q'] ?? '';
+    $sampleTypeFilter = $_GET['sample_type_id'] ?? 'all';
+    $dateFilter = $_GET['date'] ?? 'all';
 
-    $searchFilter = $params['q'] ?? '';
-    $sampleTypeFilter = $params['sample_type_id'] ?? 'all';
-    $dateFilter = $params['date'] ?? 'all';
+    ### Unknown date values should not hide every row
+    if ($dateFilter !== 'today' && $dateFilter !== '7' && $dateFilter !== 'month' && $dateFilter !== 'older') {
+        $dateFilter = 'all';
+    }
 
-    unset($params['date']);
+    ### Send only the fields that the SQL filter uses
+    $params = [
+        'q' => $searchFilter,
+        'sample_type_id' => $sampleTypeFilter
+    ];
 
     $measurements = $measurement::filterMeasurements($db, $params)->get();
 

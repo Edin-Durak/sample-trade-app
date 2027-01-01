@@ -57,13 +57,24 @@ if (isset($_POST['sample_type_id']) && $_POST['sample_type_id'] !== '') {
 }
 
 if ($selectedTypeId > 0) {
-    $selectedTypeModel = new SampleType();
-    $selectedTypeModel->getSampleType($db, $selectedTypeId);
 
-    if ($selectedTypeModel->id && $selectedTypeModel->active) {
-        $selectedType = $selectedTypeModel;
-        $samplingPoint = $selectedType->samplingPoint;
-        $assignedParameters = SampleType::getAssignedParameters($db, $selectedType->id);
+    ### If the type id is missing, stay on the picker instead of a 404 page
+    $sampleTypeExists = $db->query('SELECT id FROM sample_types WHERE id = :id', [
+        'id' => $selectedTypeId
+    ])->find();
+
+    if ($sampleTypeExists) {
+        $selectedTypeModel = new SampleType();
+        $selectedTypeModel->getSampleType($db, $selectedTypeId);
+
+        if ($selectedTypeModel->id && $selectedTypeModel->active) {
+            $selectedType = $selectedTypeModel;
+            $samplingPoint = $selectedType->samplingPoint;
+            $assignedParameters = SampleType::getAssignedParameters($db, $selectedType->id);
+        } else {
+            $selectedTypeId = 0;
+            $selectedType = false;
+        }
     } else {
         $selectedTypeId = 0;
         $selectedType = false;
@@ -99,12 +110,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['samplingPointErrorMessage'] = "Check sampling point input. It can't be empty or longer than 255 characters.";
         }
 
-        if (!Validator::string($measuredDate, 1, 10)) {
-            $errors['measuredDateErrorMessage'] = 'Enter the date.';
+        if (!Validator::date($measuredDate)) {
+            $errors['measuredDateErrorMessage'] = 'Enter a valid date.';
         }
 
-        if (!Validator::string($measuredTime, 1, 8)) {
-            $errors['measuredTimeErrorMessage'] = 'Enter the time.';
+        if (!Validator::time($measuredTime)) {
+            $errors['measuredTimeErrorMessage'] = 'Enter a valid time.';
         }
 
         $measuredByIsValid = false;
@@ -143,7 +154,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notes = null;
             }
 
-            $measuredAt = $measuredDate . ' ' . $measuredTime . ':00';
+            ### Form time is usually HH:MM. If seconds are already there, keep them.
+            if (strlen($measuredTime) === 5) {
+                $measuredAt = $measuredDate . ' ' . $measuredTime . ':00';
+            } else {
+                $measuredAt = $measuredDate . ' ' . $measuredTime;
+            }
 
             ### Temporary unique code, replaced after we know the new id
             $temporaryCode = 'TMP-' . time();
