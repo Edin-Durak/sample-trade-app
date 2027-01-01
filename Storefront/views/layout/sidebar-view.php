@@ -31,7 +31,7 @@
 
             <div class="nav-group">
                 <span class="nav-heading">Laboratory</span>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/measurements') ?>" href="/measurements">
+                <a class="nav-link <?php echo str_starts_with($currentPageUri, '/measurements') ? 'is-active' : ''; ?>" href="/measurements">
                     <span class="icon icon-samples" aria-hidden="true"></span>Measurements
                 </a>
             </div>
@@ -75,7 +75,7 @@
 
             <div class="nav-group">
                 <span class="nav-heading">Laboratory</span>
-                <a class="nav-link <?php isActiveUrl($currentPageUri, '/measurements') ?>" href="/measurements">
+                <a class="nav-link <?php echo ($currentPageUri === '/measurements' || str_starts_with($currentPageUri, '/measurements/edit')) ? 'is-active' : ''; ?>" href="/measurements">
                     <span class="icon icon-samples" aria-hidden="true"></span>Measurements
                 </a>
                 <a class="nav-link <?php isActiveUrl($currentPageUri, '/measurements/create') ?>" href="/measurements/create">

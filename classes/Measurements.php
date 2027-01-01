@@ -96,6 +96,10 @@ class Measurements
     public function getMeasurement($db, $id)
     {
 
+        if (!isset($id) || $id === '' || !ctype_digit((string) $id)) {
+            abort();
+        }
+
         $measurement = $db->query("
             SELECT
                 m.*,
@@ -108,8 +112,10 @@ class Measurements
                 ON st.id = m.sample_type_id
             INNER JOIN users u
                 ON u.id = m.measured_by
-            WHERE m.id = {$id}
-        ")->findOrFail();
+            WHERE m.id = :id
+        ", [
+            'id' => (int) $id
+        ])->findOrFail();
 
         $this->id = $measurement['id'];
         $this->code = $measurement['code'];
@@ -138,8 +144,10 @@ class Measurements
             FROM measurement_values mv
             INNER JOIN parameters p
                 ON p.id = mv.parameter_id
-            WHERE mv.measurement_id = {$measurementId}
-        ")->get();
+            WHERE mv.measurement_id = :measurementId
+        ", [
+            'measurementId' => (int) $measurementId
+        ])->get();
     }
 
     ### Filter measurements
@@ -161,26 +169,25 @@ class Measurements
             WHERE 1=1
         ";
 
+        ### Only bind the filter fields that this query actually uses
+        $queryParams = [];
+
         if (!empty($params['q'])) {
 
             $sql = $sql . " AND (m.code LIKE :q OR m.sampling_point LIKE :q OR u.first_name LIKE :q OR u.last_name LIKE :q)";
             $q = trim($params['q']);
-            $params['q'] = "%{$q}%";
-        } else {
-            unset($params['q']);
+            $queryParams['q'] = "%{$q}%";
         }
 
         if (!empty($params['sample_type_id']) && !($params['sample_type_id'] == 'all')) {
 
             $sql = $sql . ' AND m.sample_type_id = :sample_type_id';
-            $params['sample_type_id'] = (int) $params['sample_type_id'];
-        } else {
-            unset($params['sample_type_id']);
+            $queryParams['sample_type_id'] = (int) $params['sample_type_id'];
         }
 
         $sql = $sql . " ORDER BY m.measured_at DESC, m.id DESC";
 
-        $measurements = $db->query($sql, $params);
+        $measurements = $db->query($sql, $queryParams);
 
         return $measurements;
     }
