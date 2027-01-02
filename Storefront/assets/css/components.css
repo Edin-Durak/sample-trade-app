@@ -853,6 +853,32 @@ label.btn {
   cursor: not-allowed;
 }
 
+a.page-btn {
+  text-decoration: none;
+}
+
+span.page-btn.is-current {
+  cursor: default;
+}
+
+.pagination-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+}
+
+.pagination-per-page {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.pagination-per-page .select {
+  width: auto;
+  min-width: 72px;
+}
+
 /* ——— Responsive ——— */
 @media (max-width: 1100px) {
   .grid-3 {

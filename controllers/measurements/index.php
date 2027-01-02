@@ -75,6 +75,58 @@ if (isset($_GET['search']) && $_GET['search'] == 'true') {
     $emptyMessage = 'No measurements found. Try different filters!';
 }
 
+### Pagination starts after filters, so we cut the already filtered list
+$measurementsTotal = count($measurements);
+
+### Default is 10 rows per page. Only 10, 25 and 50 are allowed
+$perPage = 10;
+
+if (isset($_GET['per_page']) && ($_GET['per_page'] == '10' || $_GET['per_page'] == '25' || $_GET['per_page'] == '50')) {
+    $perPage = (int) $_GET['per_page'];
+}
+
+### Page must be a whole number starting from 1
+$page = 1;
+
+if (isset($_GET['page']) && ctype_digit((string) $_GET['page'])) {
+    $page = (int) $_GET['page'];
+}
+
+if ($page < 1) {
+    $page = 1;
+}
+
+### How many pages we need. Example: 11 rows and 10 per page = 2 pages
+$totalPages = (int) ceil($measurementsTotal / $perPage);
+
+if ($totalPages < 1) {
+    $totalPages = 1;
+}
+
+### If someone opens page 99, send them to the last real page
+if ($page > $totalPages) {
+    $page = $totalPages;
+}
+
+### Offset says how many rows to skip. Page 1 skips 0, page 2 skips 10, and so on
+$offset = ($page - 1) * $perPage;
+
+### Keep only the rows for the current page
+$measurements = array_slice($measurements, $offset, $perPage);
+$measurementsCount = count($measurements);
+
+### Keep filters and per_page on every page link
+$paginationParams = [
+    'per_page' => $perPage
+];
+
+if (isset($_GET['search']) && $_GET['search'] == 'true') {
+    $paginationParams['search'] = 'true';
+    $paginationParams['q'] = $searchFilter;
+    $paginationParams['sample_type_id'] = $sampleTypeFilter;
+    $paginationParams['date'] = $dateFilter;
+}
+
 ### Prepare result summary for each row on the list
 foreach ($measurements as $index => $row) {
 

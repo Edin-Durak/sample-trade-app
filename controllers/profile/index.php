@@ -55,6 +55,10 @@ if (isset($_GET['search']) && $_GET['search'] == 'true') {
     $params = $_GET;
     unset($params['search']);
 
+    ### Pagination keys are not SQL filters. Remove them before the query
+    unset($params['page']);
+    unset($params['per_page']);
+
     $activeFilter = $params['is_active'] ?? 'all';
     $searchFilter = $params['q'] ?? '';
     $roleFilter = $params['role_id'] ?? 'all';
@@ -84,6 +88,58 @@ if (isset($_GET['search']) && $_GET['search'] == 'true') {
 
     ### If usersCount is 0 on filtering render emptyMessage
     $emptyMessage = 'No users found. Try differant filters!';
+}
+
+### Pagination starts after filters and tab counts, so the tabs still show full totals
+$usersTotal = count($users);
+
+### Default is 10 rows per page. Only 10, 25 and 50 are allowed
+$perPage = 10;
+
+if (isset($_GET['per_page']) && ($_GET['per_page'] == '10' || $_GET['per_page'] == '25' || $_GET['per_page'] == '50')) {
+    $perPage = (int) $_GET['per_page'];
+}
+
+### Page must be a whole number starting from 1
+$page = 1;
+
+if (isset($_GET['page']) && ctype_digit((string) $_GET['page'])) {
+    $page = (int) $_GET['page'];
+}
+
+if ($page < 1) {
+    $page = 1;
+}
+
+### How many pages we need. Example: 11 rows and 10 per page = 2 pages
+$totalPages = (int) ceil($usersTotal / $perPage);
+
+if ($totalPages < 1) {
+    $totalPages = 1;
+}
+
+### If someone opens page 99, send them to the last real page
+if ($page > $totalPages) {
+    $page = $totalPages;
+}
+
+### Offset says how many rows to skip. Page 1 skips 0, page 2 skips 10, and so on
+$offset = ($page - 1) * $perPage;
+
+### Keep only the rows for the current page
+$users = array_slice($users, $offset, $perPage);
+$usersCount = count($users);
+
+### Keep filters and per_page on every page link
+$paginationParams = [
+    'per_page' => $perPage
+];
+
+if (isset($_GET['search']) && $_GET['search'] == 'true') {
+    $paginationParams['search'] = 'true';
+    $paginationParams['q'] = $searchFilter;
+    $paginationParams['role_id'] = $roleFilter;
+    $paginationParams['is_active'] = $activeFilter;
 }
 
 ### Bulk Edit of a user

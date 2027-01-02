@@ -25,7 +25,7 @@
 
                     <?php require __DIR__ . '/../../layout/action-message.view.php'; ?>
 
-                    <?php if (!($measurementsCount > 0) && $searchFilter === '' && $sampleTypeFilter === 'all' && $dateFilter === 'all') : ?>
+                    <?php if (!($measurementsTotal > 0) && $searchFilter === '' && $sampleTypeFilter === 'all' && $dateFilter === 'all') : ?>
                         <section class="card">
                             <div class="empty-state">
                                 <h2 class="empty-title">No measurements yet</h2>
@@ -64,6 +64,7 @@
                                     </select>
                                 </div>
                                 <input type="hidden" name="search" value="true">
+                                <input type="hidden" name="per_page" value="<?= (int) $perPage ?>">
                             </form>
 
                             <div class="table-wrap">
@@ -111,8 +112,47 @@
                                 </table>
                             </div>
 
-                            <div class="card-footer">
-                                <span class="t-caption">Showing <span class="fw-semibold"><?= $measurementsCount ?></span> measurements</span>
+                            <div class="card-footer pagination">
+                                <div class="pagination-meta">
+                                    <span class="t-caption">Showing <span class="fw-semibold"><?= $measurementsCount ?></span> of <span class="fw-semibold"><?= $measurementsTotal ?></span> measurements</span>
+                                    <form class="pagination-per-page" method="get" action="">
+                                        <?php foreach ($paginationParams as $paginationKey => $paginationValue) : ?>
+                                            <?php if ($paginationKey !== 'per_page') : ?>
+                                                <input type="hidden" name="<?= htmlspecialchars($paginationKey) ?>" value="<?= htmlspecialchars((string) $paginationValue) ?>">
+                                            <?php endif ?>
+                                        <?php endforeach ?>
+                                        <input type="hidden" name="page" value="1">
+                                        <label class="pagination-per-page">
+                                            <span class="t-caption">Rows per page</span>
+                                            <select class="select" name="per_page" aria-label="Rows per page" onchange="this.form.submit()">
+                                                <option value="10" <?= $perPage === 10 ? 'selected' : '' ?>>10</option>
+                                                <option value="25" <?= $perPage === 25 ? 'selected' : '' ?>>25</option>
+                                                <option value="50" <?= $perPage === 50 ? 'selected' : '' ?>>50</option>
+                                            </select>
+                                        </label>
+                                    </form>
+                                </div>
+                                <nav class="pagination-pages" aria-label="Measurements pagination">
+                                    <?php if ($page > 1) : ?>
+                                        <a class="page-btn" href="?<?= htmlspecialchars(http_build_query(array_merge($paginationParams, ['page' => $page - 1]))) ?>" aria-label="Previous page">‹</a>
+                                    <?php else : ?>
+                                        <button class="page-btn" type="button" disabled aria-label="Previous page">‹</button>
+                                    <?php endif ?>
+
+                                    <?php for ($pageNumber = 1; $pageNumber <= $totalPages; $pageNumber++) : ?>
+                                        <?php if ($pageNumber === $page) : ?>
+                                            <span class="page-btn is-current" aria-current="page"><?= $pageNumber ?></span>
+                                        <?php else : ?>
+                                            <a class="page-btn" href="?<?= htmlspecialchars(http_build_query(array_merge($paginationParams, ['page' => $pageNumber]))) ?>"><?= $pageNumber ?></a>
+                                        <?php endif ?>
+                                    <?php endfor ?>
+
+                                    <?php if ($page < $totalPages) : ?>
+                                        <a class="page-btn" href="?<?= htmlspecialchars(http_build_query(array_merge($paginationParams, ['page' => $page + 1]))) ?>" aria-label="Next page">›</a>
+                                    <?php else : ?>
+                                        <button class="page-btn" type="button" disabled aria-label="Next page">›</button>
+                                    <?php endif ?>
+                                </nav>
                             </div>
                         </section>
                     <?php endif ?>
